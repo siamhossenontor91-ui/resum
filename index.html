@@ -1,0 +1,3510 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Personal Universe ✨</title>
+
+<style>
+
+/* =========================
+   BASIC
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --bg:#03030b;
+    --card:rgba(255,255,255,.07);
+    --border:rgba(255,255,255,.15);
+    --text:#fff;
+    --muted:#aaa;
+    --cyan:#00f7ff;
+    --purple:#9b5cff;
+    --pink:#ff3cac;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    left:-200px;
+    top:-200px;
+    background:#713cff;
+    filter:blur(180px);
+    opacity:.25;
+    z-index:-5;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    right:-200px;
+    bottom:-200px;
+    background:#00eaff;
+    filter:blur(180px);
+    opacity:.18;
+    z-index:-5;
+}
+
+/* =========================
+   PARTICLES
+========================= */
+
+#particles{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.particle{
+    position:absolute;
+    width:3px;
+    height:3px;
+    border-radius:50%;
+    background:white;
+    box-shadow:
+        0 0 10px white,
+        0 0 20px var(--cyan);
+
+    animation:starMove linear infinite;
+}
+
+@keyframes starMove{
+
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    80%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-20vh);
+        opacity:0;
+    }
+}
+
+/* =========================
+   CURSOR
+========================= */
+
+#cursor{
+    position:fixed;
+    width:25px;
+    height:25px;
+    border:1px solid var(--cyan);
+    border-radius:50%;
+    pointer-events:none;
+    transform:translate(-50%,-50%);
+    z-index:9999;
+
+    box-shadow:
+        0 0 20px var(--cyan);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+
+    padding:18px 8%;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    z-index:1000;
+
+    background:rgba(3,3,11,.65);
+
+    backdrop-filter:blur(20px);
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.logo span{
+    color:var(--cyan);
+}
+
+.nav-links{
+    display:flex;
+    gap:28px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--cyan);
+}
+
+#theme{
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+    border:
+        1px solid var(--border);
+
+    background:var(--card);
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:18px;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:100vh;
+
+    padding:
+        150px 10%
+        80px;
+
+    display:flex;
+
+    justify-content:
+        space-between;
+
+    align-items:center;
+
+    gap:60px;
+}
+
+.hero-content{
+    max-width:700px;
+}
+
+.welcome{
+    color:var(--cyan);
+
+    letter-spacing:5px;
+
+    font-size:14px;
+
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-size:
+        clamp(50px,8vw,95px);
+
+    line-height:1;
+}
+
+.hero h1 span{
+
+    display:block;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--cyan),
+            var(--purple),
+            var(--pink),
+            var(--cyan)
+        );
+
+    background-size:300%;
+
+    color:transparent;
+
+    background-clip:text;
+    -webkit-background-clip:text;
+
+    animation:
+        gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove{
+
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:300%;
+    }
+}
+
+.typing{
+    margin-top:25px;
+
+    font-size:28px;
+
+    color:#ddd;
+
+    min-height:35px;
+}
+
+.cursorLine{
+    color:var(--cyan);
+
+    animation:
+        blink .7s infinite;
+}
+
+@keyframes blink{
+
+    50%{
+        opacity:0;
+    }
+}
+
+.hero-description{
+    max-width:600px;
+
+    color:var(--muted);
+
+    line-height:1.8;
+
+    margin:25px 0;
+}
+
+.buttons{
+    display:flex;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+}
+
+.btn{
+
+    padding:
+        15px 28px;
+
+    border-radius:50px;
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--purple),
+            var(--cyan)
+        );
+
+    transition:.4s;
+}
+
+.btn:hover{
+
+    transform:
+        translateY(-6px)
+        scale(1.04);
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,247,255,.3);
+}
+
+.btn-outline{
+
+    background:transparent;
+
+    border:
+        1px solid var(--border);
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile-area{
+
+    position:relative;
+
+    width:390px;
+    height:390px;
+
+    perspective:1000px;
+
+    transition:.2s;
+}
+
+.profile{
+
+    width:300px;
+    height:300px;
+
+    position:absolute;
+
+    top:45px;
+    left:45px;
+
+    border-radius:50%;
+
+    padding:7px;
+
+    background:
+        conic-gradient(
+            var(--cyan),
+            var(--purple),
+            var(--pink),
+            var(--cyan)
+        );
+
+    animation:
+        profileFloat 4s ease-in-out infinite;
+
+    box-shadow:
+        0 0 40px rgba(0,247,255,.25),
+        0 0 100px rgba(155,92,255,.15);
+}
+
+.profile img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    border:
+        8px solid #070711;
+}
+
+@keyframes profileFloat{
+
+    50%{
+        margin-top:-15px;
+    }
+}
+
+.orbit{
+
+    position:absolute;
+
+    width:360px;
+    height:360px;
+
+    border:
+        1px dashed
+        rgba(0,247,255,.5);
+
+    border-radius:50%;
+
+    animation:
+        orbit 10s linear infinite;
+}
+
+.orbit::before{
+
+    content:"✦";
+
+    position:absolute;
+
+    top:-12px;
+
+    left:50%;
+
+    color:var(--cyan);
+
+    font-size:25px;
+}
+
+@keyframes orbit{
+
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+.float-card{
+
+    position:absolute;
+
+    padding:
+        13px 20px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:15px;
+
+    animation:
+        cardFloat 3s ease-in-out infinite;
+}
+
+.card-one{
+
+    top:35px;
+    left:-15px;
+}
+
+.card-two{
+
+    right:-10px;
+    bottom:50px;
+
+    animation-delay:1s;
+}
+
+@keyframes cardFloat{
+
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section{
+    padding:110px 10%;
+}
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:60px;
+}
+
+.section-title small{
+
+    color:var(--cyan);
+
+    letter-spacing:5px;
+}
+
+.section-title h2{
+
+    font-size:50px;
+
+    margin-top:10px;
+}
+
+.section-title h2 span{
+
+    color:var(--cyan);
+}
+
+.glass{
+
+    background:var(--card);
+
+    border:
+        1px solid var(--border);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:25px;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,.2);
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        1.2fr 1fr;
+
+    gap:30px;
+}
+
+.about{
+
+    padding:40px;
+}
+
+.about h3{
+
+    font-size:30px;
+
+    margin-bottom:20px;
+}
+
+.about p{
+
+    color:var(--muted);
+
+    line-height:1.9;
+
+    margin:15px 0;
+}
+
+.info{
+
+    padding:30px;
+}
+
+.info-row{
+
+    display:flex;
+
+    justify-content:
+        space-between;
+
+    gap:20px;
+
+    padding:18px 0;
+
+    border-bottom:
+        1px solid var(--border);
+}
+
+.info-row span{
+
+    color:#999;
+}
+
+.info-row strong{
+
+    text-align:right;
+}
+
+/* =========================
+   MY STORY
+========================= */
+
+.story{
+
+    max-width:950px;
+
+    margin:auto;
+
+    padding:50px;
+
+    text-align:center;
+}
+
+.story h3{
+
+    font-size:35px;
+
+    margin-bottom:25px;
+
+    color:var(--cyan);
+}
+
+.story p{
+
+    color:#aaa;
+
+    line-height:2;
+
+    font-size:18px;
+}
+
+.story-highlight{
+
+    margin-top:35px;
+
+    padding:25px;
+
+    border-left:
+        3px solid var(--cyan);
+
+    border-right:
+        3px solid var(--purple);
+
+    background:
+        rgba(255,255,255,.04);
+
+    border-radius:15px;
+
+    font-size:20px;
+
+    color:white;
+}
+
+/* =========================
+   VISION
+========================= */
+
+.vision-grid{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:25px;
+}
+
+.vision-card{
+
+    padding:40px;
+
+    text-align:center;
+
+    transition:.4s;
+}
+
+.vision-card:hover{
+
+    transform:
+        translateY(-12px)
+        rotateX(4deg);
+
+    border-color:
+        var(--cyan);
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,247,255,.12);
+}
+
+.vision-icon{
+
+    font-size:55px;
+}
+
+.vision-card h3{
+
+    margin:20px 0 12px;
+
+    font-size:24px;
+}
+
+.vision-card p{
+
+    color:#999;
+
+    line-height:1.7;
+}
+
+/* =========================
+   GOALS
+========================= */
+
+.goals{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(5,1fr);
+
+    gap:15px;
+}
+
+.goal{
+
+    padding:30px 15px;
+
+    text-align:center;
+
+    transition:.4s;
+}
+
+.goal:hover{
+
+    transform:
+        translateY(-8px)
+        scale(1.03);
+
+    border-color:
+        var(--cyan);
+}
+
+.goal-icon{
+
+    font-size:40px;
+
+    margin-bottom:12px;
+}
+
+.goal p{
+
+    color:#ccc;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats{
+
+    padding-top:30px;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:20px;
+}
+
+.stat{
+
+    padding:35px;
+
+    text-align:center;
+
+    transition:.4s;
+}
+
+.stat:hover{
+
+    transform:
+        translateY(-10px);
+
+    border-color:
+        var(--cyan);
+}
+
+.stat-icon{
+
+    font-size:35px;
+}
+
+.stat h3{
+
+    color:var(--cyan);
+
+    font-size:40px;
+
+    margin:10px;
+}
+
+.stat p{
+
+    color:#999;
+}
+
+/* =========================
+   SKILLS
+========================= */
+
+.skills{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:25px;
+}
+
+.skill{
+
+    padding:35px;
+
+    transition:.4s;
+}
+
+.skill:hover{
+
+    transform:
+        translateY(-8px);
+
+    border-color:
+        var(--cyan);
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,247,255,.12);
+}
+
+.skill-icon{
+
+    font-size:45px;
+}
+
+.skill h3{
+
+    margin:15px 0 8px;
+
+    font-size:24px;
+}
+
+.skill p{
+
+    color:#999;
+}
+
+.progress{
+
+    height:8px;
+
+    background:#181824;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-top:20px;
+}
+
+.progress div{
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--purple),
+            var(--cyan)
+        );
+
+    width:0;
+
+    transition:
+        2s ease;
+}
+
+/* =========================
+   EDUCATION
+========================= */
+
+.timeline{
+
+    max-width:850px;
+
+    margin:auto;
+
+    border-left:
+        2px solid var(--cyan);
+
+    padding-left:45px;
+}
+
+.timeline-item{
+
+    position:relative;
+
+    margin-bottom:40px;
+}
+
+.timeline-dot{
+
+    position:absolute;
+
+    left:-68px;
+
+    width:45px;
+    height:45px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#080812;
+
+    border:
+        2px solid var(--cyan);
+}
+
+.timeline-content{
+
+    padding:30px;
+}
+
+.timeline-content small{
+
+    color:var(--cyan);
+}
+
+.timeline-content h3{
+
+    margin:10px 0;
+
+    font-size:24px;
+}
+
+.timeline-content p{
+
+    color:#999;
+
+    line-height:1.7;
+}
+
+/* =========================
+   FAVORITES
+========================= */
+
+.hobbies{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:20px;
+}
+
+.hobby{
+
+    padding:35px;
+
+    text-align:center;
+
+    font-size:45px;
+
+    transition:.4s;
+}
+
+.hobby span{
+
+    display:block;
+
+    font-size:18px;
+
+    margin-top:12px;
+}
+
+.hobby:hover{
+
+    transform:
+        translateY(-8px)
+        scale(1.05);
+
+    border-color:
+        var(--cyan);
+
+    box-shadow:
+        0 15px 40px
+        rgba(0,247,255,.12);
+}
+
+/* =========================
+   QUOTE
+========================= */
+
+.quote-box{
+
+    max-width:900px;
+
+    margin:auto;
+
+    padding:70px 40px;
+
+    text-align:center;
+}
+
+.quote-mark{
+
+    font-size:70px;
+
+    color:var(--cyan);
+}
+
+.quote-box p{
+
+    font-size:28px;
+
+    line-height:1.6;
+
+    font-weight:bold;
+}
+
+.quote-box small{
+
+    display:block;
+
+    margin-top:25px;
+
+    color:#777;
+}
+
+/* =========================
+   SOCIAL
+========================= */
+
+.contacts{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:20px;
+}
+
+.contact{
+
+    text-align:center;
+
+    padding:35px;
+
+    transition:.4s;
+}
+
+.contact:hover{
+
+    transform:
+        translateY(-10px)
+        scale(1.03);
+
+    border-color:
+        var(--cyan);
+
+    box-shadow:
+        0 15px 45px
+        rgba(0,247,255,.15);
+}
+
+.contact-icon{
+
+    font-size:50px;
+}
+
+.contact h3{
+
+    margin:15px 0;
+
+    font-size:23px;
+}
+
+.contact p{
+
+    color:#999;
+}
+
+/* =========================
+   SECRET
+========================= */
+
+.secret{
+
+    text-align:center;
+
+    padding:
+        120px 20px;
+}
+
+.secret button{
+
+    padding:
+        18px 35px;
+
+    border-radius:50px;
+
+    background:transparent;
+
+    border:
+        1px solid var(--cyan);
+
+    color:var(--cyan);
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.4s;
+}
+
+.secret button:hover{
+
+    background:var(--cyan);
+
+    color:#000;
+
+    box-shadow:
+        0 0 50px
+        rgba(0,247,255,.4);
+
+    transform:
+        scale(1.08);
+}
+
+/* =========================
+   SURPRISE
+========================= */
+
+#surprise{
+
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+        rgba(0,0,0,.88);
+
+    backdrop-filter:blur(20px);
+
+    z-index:5000;
+}
+
+.surprise-box{
+
+    width:
+        min(650px,90%);
+
+    text-align:center;
+
+    padding:60px 30px;
+
+    border-radius:30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,247,255,.08),
+            rgba(155,92,255,.12)
+        );
+
+    border:
+        1px solid var(--cyan);
+
+    box-shadow:
+        0 0 80px
+        rgba(0,247,255,.2);
+
+    animation:
+        surprisePop .6s ease;
+}
+
+@keyframes surprisePop{
+
+    from{
+
+        transform:
+            scale(.5)
+            rotate(-5deg);
+
+        opacity:0;
+    }
+
+    to{
+
+        transform:
+            scale(1)
+            rotate(0);
+
+        opacity:1;
+    }
+}
+
+.surprise-box .magic{
+
+    font-size:70px;
+
+    animation:
+        magicSpin 2s linear infinite;
+}
+
+@keyframes magicSpin{
+
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+.surprise-box h1{
+
+    margin:20px 0;
+
+    font-size:38px;
+}
+
+.surprise-box p{
+
+    color:#aaa;
+
+    line-height:2;
+}
+
+.heart{
+
+    font-size:80px;
+
+    margin:20px;
+
+    animation:
+        heartBeat 1s infinite;
+}
+
+@keyframes heartBeat{
+
+    50%{
+        transform:scale(1.25);
+    }
+}
+
+#close{
+
+    position:absolute;
+
+    top:25px;
+    right:35px;
+
+    font-size:40px;
+
+    color:white;
+
+    background:none;
+
+    border:none;
+
+    cursor:pointer;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+
+    text-align:center;
+
+    padding:70px 20px;
+
+    border-top:
+        1px solid var(--border);
+}
+
+footer h2{
+
+    color:var(--cyan);
+
+    letter-spacing:3px;
+}
+
+footer p{
+
+    color:#777;
+
+    margin-top:12px;
+}
+
+/* =========================
+   REVEAL
+========================= */
+
+.reveal{
+
+    opacity:0;
+
+    transform:
+        translateY(70px);
+
+    transition:
+        1s ease;
+}
+
+.reveal.active{
+
+    opacity:1;
+
+    transform:
+        translateY(0);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:1000px){
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero{
+
+        flex-direction:column;
+
+        text-align:center;
+
+        padding-top:140px;
+    }
+
+    .hero-description{
+
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .buttons{
+
+        justify-content:center;
+    }
+
+    .profile-area{
+
+        transform:scale(.8);
+    }
+
+    .about-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .contacts{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .hobbies{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .vision-grid{
+
+        grid-template-columns:
+            1fr;
+    }
+
+    .goals{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+
+@media(max-width:650px){
+
+    section{
+
+        padding:
+            80px 6%;
+    }
+
+    .hero{
+
+        padding-left:6%;
+        padding-right:6%;
+    }
+
+    .hero h1{
+
+        font-size:52px;
+    }
+
+    .typing{
+
+        font-size:22px;
+    }
+
+    .profile-area{
+
+        transform:scale(.7);
+
+        margin-top:-50px;
+    }
+
+    .stats{
+
+        grid-template-columns:1fr;
+
+        padding:
+            30px 6%;
+    }
+
+    .skills{
+
+        grid-template-columns:1fr;
+    }
+
+    .contacts{
+
+        grid-template-columns:1fr;
+    }
+
+    .hobbies{
+
+        grid-template-columns:1fr;
+    }
+
+    .goals{
+
+        grid-template-columns:1fr;
+    }
+
+    .section-title h2{
+
+        font-size:38px;
+    }
+
+    .story{
+
+        padding:30px 20px;
+    }
+
+    .quote-box p{
+
+        font-size:21px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- PARTICLES -->
+
+<div id="particles"></div>
+
+<div id="cursor"></div>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav>
+
+    <div class="logo">
+        MY<span>SPACE</span>
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#home">
+            Home
+        </a>
+
+        <a href="#about">
+            About
+        </a>
+
+        <a href="#story">
+            Story
+        </a>
+
+        <a href="#skills">
+            Skills
+        </a>
+
+        <a href="#education">
+            Education
+        </a>
+
+        <a href="#contact">
+            Socials
+        </a>
+
+    </div>
+
+    <button id="theme">
+        ☀️
+    </button>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section id="home" class="hero">
+
+
+    <div class="hero-content">
+
+        <div class="welcome">
+
+            ✦ WELCOME TO MY DIGITAL UNIVERSE ✦
+
+        </div>
+
+
+        <h1>
+
+            Hi, I'm
+
+            <span>
+                SIAM HOSSEN (ontor)
+            </span>
+
+        </h1>
+
+
+        <div class="typing">
+
+            I'm a
+
+            <span id="typing"></span>
+
+            <span class="cursorLine">
+                |
+            </span>
+
+        </div>
+
+
+        <p class="hero-description">
+
+            এটা শুধু একটা website নয়—
+            এটা আমার ছোট্ট একটা digital universe।
+
+            এখানে আমার সম্পর্কে কিছু কথা,
+            আমার স্বপ্ন, skills, interests,
+            journey এবং আমার future-এর কিছু
+            গল্প রাখা আছে। ✨
+
+        </p>
+
+
+        <div class="buttons">
+
+            <a
+                href="#about"
+                class="btn"
+            >
+                Explore Me ✨
+            </a>
+
+            <a
+                href="#contact"
+                class="btn btn-outline"
+            >
+                My Socials
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROFILE -->
+
+    <div class="profile-area">
+
+        <div class="orbit"></div>
+
+
+        <div class="profile">
+
+            <!-- এখানে profile.jpg রাখবে -->
+
+            <img
+                src="https://scontent.fdac24-2.fna.fbcdn.net/v/t39.30808-6/671744257_1263618965900508_1834378142741562619_n.jpg?stp=dst-jpg_tt6&cstp=mx1738x1780&ctp=s1738x1780&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeHiUlVgUyBxATwJj7vZ6SUgKSEbePurULgpIRt4-6tQuL-IhC23ebOAxpv4WqdKROG3L_t4GIwL4nuwsHSM5XJy&_nc_ohc=6CyCiWm9B-0Q7kNvwFthuQ-&_nc_oc=Adrnwvu1BMJfUBZUzj9ZJUezeqxazCbT0-y1l1SN-JV07mKUOO4tFapvz7lM4OKaS0Q&_nc_zt=23&_nc_ht=scontent.fdac24-2.fna&_nc_gid=sEQyw8zRcW_pVUHt1Cvi4w&_nc_ss=7b2a8&oh=00_AQFEc8k5kAhnVaPq5rBt68vQbEH84i-y-884kT-6LIg8Bw&oe=6A879F8A"
+                alt="My Profile"
+            >
+
+        </div>
+
+
+        <div class="float-card card-one">
+
+            🚀 Dream Big
+
+        </div>
+
+
+        <div class="float-card card-two">
+
+            💻 Creator
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     ABOUT ME
+========================= -->
+
+<section id="about">
+
+
+    <div class="section-title reveal">
+
+        <small>
+            KNOW ME
+        </small>
+
+        <h2>
+
+            About
+            <span>Me</span>
+
+        </h2>
+
+    </div>
+
+
+    <div class="about-grid">
+
+
+        <div class="glass about reveal">
+
+            <h3>
+                👋 Hello, I'm SIAM 
+            </h3>
+
+
+            <p>
+
+                আমি খুব সাধারণ একজন মানুষ,
+                কিন্তু আমার স্বপ্নগুলো একটু
+                বড়। নতুন কিছু শেখা,
+                নতুন কিছু তৈরি করা এবং
+                নিজের creativity দিয়ে কিছু
+                করার চেষ্টা করতে ভালোবাসি।
+
+            </p>
+
+
+            <p>
+
+                Technology এবং computer-এর
+                জগত আমাকে সবসময় আকর্ষণ করে।
+                বিশেষ করে website তৈরি,
+                coding, problem solving এবং
+                নতুন technology সম্পর্কে
+                জানতে আমার ভালো লাগে।
+
+            </p>
+
+
+            <p>
+
+                আমি বিশ্বাস করি—
+                মানুষ একদিনে সফল হয় না।
+                প্রতিদিনের ছোট ছোট চেষ্টা,
+                ভুল থেকে শেখা এবং কখনো
+                হাল না ছাড়াই আসল journey।
+
+            </p>
+
+
+            <p>
+
+                আমি এখনো শিখছি।
+                এখনো অনেক কিছু জানি না।
+                কিন্তু একটা জিনিস জানি—
+                আমি থামতে চাই না। 🚀
+
+            </p>
+
+        </div>
+
+
+        <div class="glass info reveal">
+
+
+            <div class="info-row">
+
+                <span>
+                    👤 Name
+                </span>
+
+                <strong>
+                    SIAM HOSSEN (ontor)
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    🎂 Birthday
+                </span>
+
+                <strong>
+                    17 / 01/ 2007
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    📍 Location
+                </span>
+
+                <strong>
+                    Bangladesh,Pabna
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    🎓 Education
+                </span>
+
+                <strong>
+                    College Student
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    💻 Interest
+                </span>
+
+                <strong>
+                    Technology
+                </strong>
+
+            </div>
+
+
+            <div class="info-row">
+
+                <span>
+                    ❤️ Hobby
+                </span>
+
+                <strong>
+                    website
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     MY STORY
+========================= -->
+
+<section id="story">
+
+
+    <div class="section-title reveal">
+
+        <small>
+            MY STORY
+        </small>
+
+        <h2>
+
+            A Little
+            <span>About My Journey</span>
+
+        </h2>
+
+    </div>
+
+
+    <div class="glass story reveal">
+
+
+        <h3>
+            🌌 This Is My Story
+        </h3>
+
+
+        <p>
+
+            আমার journey এখনো অনেক ছোট।
+            অনেক কিছু শুরু করেছি,
+            অনেক কিছু এখনো শেখার বাকি।
+
+            কখনো কোনো problem দেখে
+            মনে হয়েছে এটা আমার দ্বারা হবে না।
+            কিন্তু পরে আবার চেষ্টা করেছি।
+
+        </p>
+
+
+        <p>
+
+            Coding আমাকে একটা জিনিস শিখিয়েছে—
+            error মানেই শেষ নয়।
+            error মানে কোথায় ভুল হয়েছে
+            সেটা খুঁজে বের করার সুযোগ।
+
+        </p>
+
+
+        <p>
+
+            তাই আমার journey-এর একটা simple rule:
+
+            <br><br>
+
+            <b>
+                Learn → Try → Fail → Fix → Grow
+            </b>
+
+        </p>
+
+
+        <div class="story-highlight">
+
+            ✨
+
+            "আমি perfect হওয়ার চেষ্টা করি না,
+            আমি প্রতিদিন আগের দিনের
+            নিজের চেয়ে একটু better হওয়ার
+            চেষ্টা করি।"
+
+            ✨
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     VISION
+========================= -->
+
+<section>
+
+
+    <div class="section-title reveal">
+
+        <small>
+            MY VISION
+        </small>
+
+        <h2>
+
+            What I Want
+            <span>To Become</span>
+
+        </h2>
+
+    </div>
+
+
+    <div class="vision-grid">
+
+
+        <div class="glass vision-card reveal">
+
+            <div class="vision-icon">
+                💻
+            </div>
+
+            <h3>
+                Better Developer
+            </h3>
+
+            <p>
+
+                প্রতিদিন নতুন technology
+                শিখে নিজের coding skill
+                আরও improve করতে চাই।
+
+            </p>
+
+        </div>
+
+
+        <div class="glass vision-card reveal">
+
+            <div class="vision-icon">
+                🚀
+            </div>
+
+            <h3>
+                Build Something
+            </h3>
+
+            <p>
+
+                নিজের idea দিয়ে এমন
+                কিছু তৈরি করতে চাই
+                যা অন্য মানুষেরও কাজে আসে।
+
+            </p>
+
+        </div>
+
+
+        <div class="glass vision-card reveal">
+
+            <div class="vision-icon">
+                🌎
+            </div>
+
+            <h3>
+                Explore
+            </h3>
+
+            <p>
+
+                নতুন জায়গা, নতুন মানুষ,
+                নতুন experience এবং
+                নতুন knowledge অর্জন করতে চাই।
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     DREAM BOARD
+========================= -->
+
+<section>
+
+
+    <div class="section-title reveal">
+
+        <small>
+            DREAM BOARD
+        </small>
+
+        <h2>
+
+            My
+            <span>Future Goals</span>
+
+        </h2>
+
+    </div>
+
+
+    <div class="goals">
+
+
+        <div class="glass goal reveal">
+
+            <div class="goal-icon">
+                💻
+            </div>
+
+            <p>
+                Become a Better Developer
+            </p>
+
+        </div>
+
+
+        <div class="glass goal reveal">
+
+            <div class="goal-icon">
+                🚀
+            </div>
+
+            <p>
+                Build Unique Projects
+            </p>
+
+        </div>
+
+
+        <div class="glass goal reveal">
+
+            <div class="goal-icon">
+                📚
+            </div>
+
+            <p>
+                Keep Learning
+            </p>
+
+        </div>
+
+
+        <div class="glass goal reveal">
+
+            <div class="goal-icon">
+                🌎
+            </div>
+
+            <p>
+                Explore The World
+            </p>
+
+        </div>
+
+
+        <div class="glass goal reveal">
+
+            <div class="goal-icon">
+                ❤️
+            </div>
+
+            <p>
+                Make My Family Proud
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     STATS
+========================= -->
+
+<section class="stats">
+
+
+    <div class="glass stat reveal">
+
+        <div class="stat-icon">
+            🎯
+        </div>
+
+        <h3>
+            ∞
+        </h3>
+
+        <p>
+            Dreams
+        </p>
+
+    </div>
+
+
+    <div class="glass stat reveal">
+
+        <div class="stat-icon">
+            📚
+        </div>
+
+        <h3>
+            ∞
+        </h3>
+
+        <p>
+            Learning
+        </p>
+
+    </div>
+
+
+    <div class="glass stat reveal">
+
+        <div class="stat-icon">
+            💡
+        </div>
+
+        <h3>
+            ∞
+        </h3>
+
+        <p>
+            Ideas
+        </p>
+
+    </div>
+
+
+    <div class="glass stat reveal">
+
+        <div class="stat-icon">
+            🔥
+        </div>
+
+        <h3>
+            100%
+        </h3>
+
+        <p>
+            Passion
+        </p>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =========================
+     SKILLS
+========================= -->
+
+<section id="skills">
+
+
+    <div class="section-title reveal">
+
+        <small>
+            WHAT I CAN DO
+        </small>
+
+        <h2>
+
+            My
+            <span>Skills</span>
+
+        </h2>
+
+    </div>
+
+
+    <div class="skills">
+
+
+        <div class="glass skill reveal">
+
+            <div class="skill-icon">
+                🖥️
+            </div>
+
+            <h3>
+                Computer
+            </h3>
+
+            <p>
+                Computer Basics • Hardware • Software
+            </p>
+
+            <div class="progress">
+                <div data-width="90%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="glass skill reveal">
+
+            <div class="skill-icon">
+                🌐
+            </div>
+
+            <h3>
+                Web Development
+            </h3>
+
+            <p>
+                Website Design • Frontend Development
+            </p>
+
+            <div class="progress">
+                <div data-width="90%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="glass skill reveal">
+
+            <div class="skill-icon">
+                💻
+            </div>
+
+            <h3>
+                HTML • CSS • JavaScript
+            </h3>
+
+            <p>
+                Modern UI • Animation • Interactive Website
+            </p>
+
+            <div class="progress">
+                <div data-width="85%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="glass skill reveal">
+
+            <div class="skill-icon">
+                🐍
+            </div>
+
+            <h3>
+                Python
+            </h3>
+
+            <p>
+                Programming • Logic • Basic Projects
+            </p>
+
+            <div class="progress">
+                <div data-width="75%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="glass skill reveal">
+
+            <div class="skill-icon">
+                🧠
+            </div>
+
+            <h3>
+                Problem Solving
+            </h3>
+
+            <p>
+                Logical Thinking • Creative Thinking
+            </p>
+
+            <div class="progress">
+                <div data-width="85%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="glass skill reveal">
+
+            <div class="skill-icon">
+                🎨
+            </div>
+
+            <h3>
+                Graphic Design
+            </h3>
+
+            <p>
+                Poster • Logo • Social Media Design
+            </p>
+
+            <div class="progress">
+                <div data-width="80%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="glass skill reveal">
+
+            <div class="skill-icon">
+                🎬
+            </div>
+
+            <h3>
+                Video Editing
+            </h3>
+
+            <p>
+                Short Video • Reels • Basic Editing
+            </p>
+
+            <div class="progress">
+                <div data-width="75%"></div>
+            </div>
+
+        </div>
+
+
+        <div class="glass skill reveal">
+
+            <div class="skill-icon">
+                📊
+            </div>
+
+            <h3>
+                MS Office
+            </h3>
+
+            <p>
+                Word • PowerPoint • Excel
+            </p>
+
+            <div class="progress">
+                <div data-width="85%"></div>
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     EDUCATION
+========================= -->
+
+<section id="education">
+
+
+    <div class="section-title reveal">
+
+        <small>
+            MY JOURNEY
+        </small>
+
+        <h2>
+
+            My
+            <span>Education</span>
+
+        </h2>
+
+    </div>
+
+
+    <div class="timeline">
+
+
+        <div class="timeline-item reveal">
+
+            <div class="timeline-dot">
+                🎓
+            </div>
+
+            <div class="glass timeline-content">
+
+                <small>
+                    2026
+                </small>
+
+                <h3>
+                    College / HSC
+                </h3>
+
+                <p>
+
+                   DDC
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item reveal">
+
+            <div class="timeline-dot">
+                📚
+            </div>
+
+            <div class="glass timeline-content">
+
+                <small>
+                    2024
+                </small>
+
+                <h3>
+                    SSC
+                </h3>
+
+                <p>
+
+                   DKB
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timeline-item reveal">
+
+            <div class="timeline-dot">
+                🚀
+            </div>
+
+            <div class="glass timeline-content">
+
+                <small>
+                    FUTURE
+                </small>
+
+                <h3>
+                    My Dream
+                </h3>
+
+                <p>
+
+                    নিজের স্বপ্ন পূরণ করে জীবনে
+                    সফল হওয়াই আমার লক্ষ্য।
+
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     FAVORITES
+========================= -->
+
+<section>
+
+
+    <div class="section-title reveal">
+
+        <small>
+            MY FAVORITE THINGS
+        </small>
+
+        <h2>
+
+            Things I
+            <span>Love</span>
+
+        </h2>
+
+    </div>
+
+
+    <div class="hobbies">
+
+
+        <div class="glass hobby reveal">
+            🎮
+            <span>Gaming</span>
+        </div>
+
+
+        <div class="glass hobby reveal">
+            🎵
+            <span>Music</span>
+        </div>
+
+
+        <div class="glass hobby reveal">
+            💻
+            <span>Coding</span>
+        </div>
+
+
+        <div class="glass hobby reveal">
+            📷
+            <span>Photography</span>
+        </div>
+
+
+        <div class="glass hobby reveal">
+            🎬
+            <span>Movies</span>
+        </div>
+
+
+        <div class="glass hobby reveal">
+            ✈️
+            <span>Traveling</span>
+        </div>
+
+
+
+        <div class="glass hobby reveal">
+            🎧
+            <span>Listening Music</span>
+        </div>
+
+
+        <div class="glass hobby reveal">
+            🌌
+            <span>Exploring</span>
+        </div>
+
+
+        <div class="glass hobby reveal">
+            🚀
+            <span>Dreaming Big</span>
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     QUOTE
+========================= -->
+
+<section>
+
+
+    <div class="glass quote-box reveal">
+
+
+        <div class="quote-mark">
+            “
+        </div>
+
+
+        <p>
+
+            আমার গল্প এখনো শেষ হয়নি—
+            সবচেয়ে সুন্দর chapter গুলো
+            এখনো বাকি।
+
+        </p>
+
+
+        <small>
+            — SIAM HOSSEN (ontor)
+        </small>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     SOCIAL MEDIA
+========================= -->
+
+<section id="contact">
+
+
+    <div class="section-title reveal">
+
+        <small>
+            FIND ME ONLINE
+        </small>
+
+        <h2>
+
+            My
+            <span>Socials</span>
+
+        </h2>
+
+    </div>
+
+
+    <div class="contacts">
+
+
+        <!-- FACEBOOK -->
+
+        <a
+            href="https://www.facebook.com/siam.hossen.ontor"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass contact reveal"
+            style="
+                text-decoration:none;
+                color:white;
+            "
+        >
+
+            <div class="contact-icon">
+                📘
+            </div>
+
+            <h3>
+                Facebook
+            </h3>
+
+            <p>
+                @Siam Hossen Ontor
+
+            </p>
+
+        </a>
+
+
+        <!-- INSTAGRAM -->
+
+        <a
+            href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2F_u%2Fsiam_hossen_ontor%3Figsh%3DOHl5aHpka2RkcXRm%26fbclid%3DIwcGRvZgVleHRuA2FlbQIxMABicmlkETFRdDNJZm9jVGdDUTVvQ2dmc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHn1ExAbC3wJry3vbJrtxyDwJLI5NADkDMofNyrkMlvomR0p-UzXDfPQspdiA_aem_92Znyt6tm7FfmImywH4d5w&h=AUCkryUfua4Vf1xPt6lvF4ErqPPFuXHy9FnPRf7PN5BZmuUfBVb73myk4l7yrmo-ZRtaWN8B3GgHRVSc2fygdyfDl_vWVqf4ymjupTqF2qjJeCwqUVNFN3tX6diGBUNl/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass contact reveal"
+            style="
+                text-decoration:none;
+                color:white;
+            "
+        >
+
+            <div class="contact-icon">
+                📸
+            </div>
+
+            <h3>
+                Instagram
+            </h3>
+
+            <p>
+                @siam_hossen_onto
+            </p>
+
+        </a>
+
+
+        <!-- YOUTUBE -->
+
+        <a
+            href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.youtube.com%2F%40JS_song_CLUBS%3Ffbclid%3DIwcGRvZgVleHRuA2FlbQIxMABicmlkETFRdDNJZm9jVGdDUTVvQ2dmc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHjEYIHsot9ih37_SNrHRc3TtFmrGxALRFKAbBRGd2cWSxn7vDhC6fIT7lJhI_aem_upnKXUt_Tbae-_J6qHSoFA&h=AUBSPBh_8mbWjIYXokfK5W928yenijAMOvU95OW_Si6YM22SZ2somX7LOLErIvD_tckj8VchlwVBdz2VYiPXDPJOR0JP1zU0L95sQWPw6T9WJ4_51Dhbfcbj6Izlkk4"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass contact reveal"
+            style="
+                text-decoration:none;
+                color:white;
+            "
+        >
+
+            <div class="contact-icon">
+                ▶️
+            </div>
+
+            <h3>
+                YouTube
+            </h3>
+
+            <p>
+                @JS_song_CLUBS
+            </p>
+
+        </a>
+
+
+        <!-- TIKTOK -->
+
+        <a
+            href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.tiktok.com%2F%40siam.hossen.ontor%3F_r%3D1%26_t%3DZS-98vsSUDRlXM%26fbclid%3DIwcGRvZgVleHRuA2FlbQIxMABicmlkETFRdDNJZm9jVGdDUTVvQ2dmc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHslZi8YaiuU6WCxTjM0G7K4LeorNtCaN_8gz67nFJJVbIoSOnX4ItE-HpHwb_aem_tbhqj9qA_GlazabuEZ2eug&h=AUCohSKeuY8PH2FJfiK6gvfMEyRdcW8KYnjziXVJAe715oCwisPbUhIPB4DgF4ma1QvkVMUDQhnPYMrWMSbtGhRU86TDgaoFpAYmiclVMxUUjZruw7hzWcj-ZRlYbDs"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass contact reveal"
+            style="
+                text-decoration:none;
+                color:white;
+            "
+        >
+
+            <div class="contact-icon">
+                🎵
+            </div>
+
+            <h3>
+                TikTok
+            </h3>
+
+            <p>
+                @siam.hossen.ontor
+            </p>
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     SECRET
+========================= -->
+
+<div class="secret">
+
+    <button id="secretButton">
+
+        ✨ DON'T CLICK THIS ✨
+
+    </button>
+
+</div>
+
+
+
+<!-- =========================
+     SURPRISE
+========================= -->
+
+<div id="surprise">
+
+
+    <button id="close">
+        ×
+    </button>
+
+
+    <div class="surprise-box">
+
+
+        <div class="magic">
+            ✨
+        </div>
+
+
+        <h1>
+            Welcome To My Universe 🌌
+        </h1>
+
+
+        <p>
+
+            Everyone has a story...
+
+            <br>
+
+            This is mine. ❤️
+
+            <br><br>
+
+            <b>
+                This is just the beginning...
+            </b>
+
+        </p>
+
+
+        <div class="heart">
+            💖
+        </div>
+
+
+        <h3>
+
+            Keep Dreaming •
+            Keep Growing •
+            Keep Smiling
+
+        </h3>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <h2>
+        SIAM HOSSEN (ontor)
+    </h2>
+
+    <p>
+        Thank you  ❤️ &
+    </p>
+
+    <p>
+        © 2026 My Personal Universe
+    </p>
+
+</footer>
+
+
+
+<script>
+
+/* =========================
+   PARTICLES
+========================= */
+
+const particles =
+document.getElementById("particles");
+
+
+for(let i=0;i<90;i++){
+
+    const p =
+        document.createElement("div");
+
+    p.className =
+        "particle";
+
+    p.style.left =
+        Math.random()*100+"%";
+
+    p.style.animationDuration =
+        (5+Math.random()*12)+"s";
+
+    p.style.animationDelay =
+        Math.random()*10+"s";
+
+    particles.appendChild(p);
+
+}
+
+
+/* =========================
+   TYPING
+========================= */
+
+const words=[
+
+    "Web Developer 💻",
+
+    "Creative Person 🎨",
+
+    "Computer Lover 🖥️",
+
+    "Python Learner 🐍",
+
+    "Student 🎓",
+
+    "Dreamer 🚀",
+
+    "Future Creator 🌎"
+
+];
+
+
+let word=0;
+
+let letter=0;
+
+let deleting=false;
+
+
+const typing =
+    document.getElementById(
+        "typing"
+    );
+
+
+function type(){
+
+    const current =
+        words[word];
+
+
+    if(!deleting){
+
+        typing.textContent =
+            current.substring(
+                0,
+                letter+1
+            );
+
+        letter++;
+
+
+        if(
+            letter ===
+            current.length
+        ){
+
+            deleting=true;
+
+            setTimeout(
+                type,
+                1300
+            );
+
+            return;
+        }
+
+    }
+
+    else{
+
+        typing.textContent =
+            current.substring(
+                0,
+                letter-1
+            );
+
+        letter--;
+
+
+        if(letter===0){
+
+            deleting=false;
+
+            word++;
+
+            if(
+                word >=
+                words.length
+            ){
+                word=0;
+            }
+
+        }
+
+    }
+
+
+    setTimeout(
+
+        type,
+
+        deleting
+        ? 45
+        : 90
+
+    );
+
+}
+
+
+type();
+
+
+
+/* =========================
+   CURSOR
+========================= */
+
+const cursor =
+    document.getElementById(
+        "cursor"
+    );
+
+
+document.addEventListener(
+
+    "mousemove",
+
+    e=>{
+
+        cursor.style.left =
+            e.clientX+"px";
+
+        cursor.style.top =
+            e.clientY+"px";
+
+    }
+
+);
+
+
+
+/* =========================
+   REVEAL
+========================= */
+
+const reveal =
+    document.querySelectorAll(
+        ".reveal"
+    );
+
+
+const observer =
+    new IntersectionObserver(
+
+        entries=>{
+
+            entries.forEach(
+                entry=>{
+
+                    if(
+                        entry.isIntersecting
+                    ){
+
+                        entry.target
+                            .classList
+                            .add("active");
+
+                    }
+
+                }
+            );
+
+        },
+
+        {
+            threshold:.12
+        }
+
+    );
+
+
+reveal.forEach(
+
+    el=>
+        observer.observe(el)
+
+);
+
+
+
+/* =========================
+   SKILLS
+========================= */
+
+const progress =
+    document.querySelectorAll(
+        ".progress div"
+    );
+
+
+const skillObserver =
+    new IntersectionObserver(
+
+        entries=>{
+
+            entries.forEach(
+                entry=>{
+
+                    if(
+                        entry.isIntersecting
+                    ){
+
+                        entry.target.style.width =
+                            entry.target.dataset.width;
+
+                    }
+
+                }
+            );
+
+        },
+
+        {
+            threshold:.5
+        }
+
+    );
+
+
+progress.forEach(
+
+    el=>
+        skillObserver.observe(el)
+
+);
+
+
+
+/* =========================
+   SECRET SURPRISE
+========================= */
+
+const secret =
+    document.getElementById(
+        "secretButton"
+    );
+
+
+const surprise =
+    document.getElementById(
+        "surprise"
+    );
+
+
+const close =
+    document.getElementById(
+        "close"
+    );
+
+
+secret.addEventListener(
+
+    "click",
+
+    ()=>{
+
+        surprise.style.display =
+            "flex";
+
+        magicParticles();
+
+    }
+
+);
+
+
+close.addEventListener(
+
+    "click",
+
+    ()=>{
+
+        surprise.style.display =
+            "none";
+
+    }
+
+);
+
+
+
+/* =========================
+   MAGIC PARTICLES
+========================= */
+
+function magicParticles(){
+
+    const icons=[
+
+        "✨",
+        "💫",
+        "⭐",
+        "💖",
+        "🌟"
+
+    ];
+
+
+    for(
+        let i=0;
+        i<60;
+        i++
+    ){
+
+        const x =
+            document.createElement(
+                "div"
+            );
+
+
+        x.innerHTML =
+            icons[
+                Math.floor(
+                    Math.random()*
+                    icons.length
+                )
+            ];
+
+
+        x.style.position =
+            "fixed";
+
+
+        x.style.left =
+            Math.random()*100+
+            "vw";
+
+
+        x.style.top =
+            Math.random()*100+
+            "vh";
+
+
+        x.style.fontSize =
+            (12+
+            Math.random()*25)+
+            "px";
+
+
+        x.style.zIndex =
+            "6000";
+
+
+        document.body
+            .appendChild(x);
+
+
+        x.animate(
+
+            [
+
+                {
+                    transform:
+                        "scale(0)",
+                    opacity:0
+                },
+
+                {
+                    transform:
+                        "scale(1)",
+                    opacity:1
+                },
+
+                {
+                    transform:
+                        "translateY(-300px) scale(0)",
+                    opacity:0
+                }
+
+            ],
+
+            {
+
+                duration:
+                    1200+
+                    Math.random()*1800
+
+            }
+
+        );
+
+
+        setTimeout(
+
+            ()=>x.remove(),
+
+            3200
+
+        );
+
+    }
+
+}
+
+
+
+/* =========================
+   THEME
+========================= */
+
+const theme =
+    document.getElementById(
+        "theme"
+    );
+
+
+let light=false;
+
+
+theme.addEventListener(
+
+    "click",
+
+    ()=>{
+
+        light=!light;
+
+
+        if(light){
+
+            document.documentElement
+                .style
+                .setProperty(
+                    "--bg",
+                    "#eef2ff"
+                );
+
+
+            document.documentElement
+                .style
+                .setProperty(
+                    "--text",
+                    "#111"
+                );
+
+
+            document.documentElement
+                .style
+                .setProperty(
+                    "--card",
+                    "rgba(0,0,0,.06)"
+                );
+
+
+            document.documentElement
+                .style
+                .setProperty(
+                    "--border",
+                    "rgba(0,0,0,.15)"
+                );
+
+
+            theme.textContent =
+                "🌙";
+
+        }
+
+        else{
+
+            document.documentElement
+                .style
+                .setProperty(
+                    "--bg",
+                    "#03030b"
+                );
+
+
+            document.documentElement
+                .style
+                .setProperty(
+                    "--text",
+                    "#fff"
+                );
+
+
+            document.documentElement
+                .style
+                .setProperty(
+                    "--card",
+                    "rgba(255,255,255,.07)"
+                );
+
+
+            document.documentElement
+                .style
+                .setProperty(
+                    "--border",
+                    "rgba(255,255,255,.15)"
+                );
+
+
+            theme.textContent =
+                "☀️";
+
+        }
+
+    }
+
+);
+
+
+
+/* =========================
+   3D PROFILE EFFECT
+========================= */
+
+const profileArea =
+    document.querySelector(
+        ".profile-area"
+    );
+
+
+document.addEventListener(
+
+    "mousemove",
+
+    e=>{
+
+        if(
+            window.innerWidth >
+            900
+        ){
+
+            const x =
+                (
+                    window.innerWidth/2
+                    -
+                    e.clientX
+                )/40;
+
+
+            const y =
+                (
+                    window.innerHeight/2
+                    -
+                    e.clientY
+                )/40;
+
+
+            profileArea.style.transform =
+                `
+                rotateY(${x}deg)
+                rotateX(${y}deg)
+                `;
+
+        }
+
+    }
+
+);
+
+
+
+/* =========================
+   ESC CLOSE
+========================= */
+
+document.addEventListener(
+
+    "keydown",
+
+    e=>{
+
+        if(
+            e.key ===
+            "Escape"
+        ){
+
+            surprise.style.display =
+                "none";
+
+        }
+
+    }
+
+);
+
+</script>
+
+</body>
+</html>
